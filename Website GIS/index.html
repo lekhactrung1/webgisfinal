@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <title>WebGIS PBL4 | Trường Đại học Bách khoa – ĐHĐN</title>
+  <link rel="stylesheet" href="./assets/vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <link rel="stylesheet" href="./assets/css/atlas.css">
+  <link rel="stylesheet" href="./assets/css/upgrade.css">
+  <link rel="stylesheet" href="./assets/css/orbit.css">
+  <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/img/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
+  <link rel="stylesheet" href="./assets/css/details.css">
+  <link rel="stylesheet" href="./assets/css/workspace.css">
+  <link rel="stylesheet" href="./assets/css/analytics.css">
+  <link rel="stylesheet" href="./assets/css/journeys.css">
+  <link rel="stylesheet" href="./assets/css/sidebar.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><img class="school-logo" src="./assets/img/dut.jpg" alt="Trường Đại học Bách khoa Đà Nẵng"><div><small>ĐẠI HỌC BÁCH KHOA · ĐHĐN</small><h1>WebGIS <em>Điện Bàn</em></h1></div></div>
+    <div class="head-end"><span class="project-name">23DTTM · PBL4</span><span class="connection-pill"><i class="live-dot"></i><span id="connection-label">Đang kết nối GeoServer</span></span><button id="theme" title="Đổi chế độ sáng tối" aria-label="Đổi chế độ sáng tối"></button></div>
+  </header>
+  <main class="main">
+    <aside class="sidebar" id="tools-panel" aria-label="Công cụ bản đồ">
+      <nav class="tabs" aria-label="Bảng điều khiển">
+        <button data-tab="layers" data-glyph="layers" aria-pressed="true">Bản đồ</button>
+        <button data-tab="stats" data-glyph="chart-column" aria-pressed="false">Thống kê</button>
+        <button data-tab="tools" data-glyph="scan-line" aria-pressed="false">Phân tích</button>
+        <button data-tab="journeys" data-glyph="route" aria-pressed="false">Chỉ đường</button>
+        <button data-tab="pdf" data-glyph="file-down" aria-pressed="false">Xuất PDF</button>
+      </nav>
+      <div id="panel-content" aria-labelledby="page-name">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="page-name">Lớp bản đồ</h2>
+          <span id="layer-count" data-glyph="eye"><span></span></span>
+          <button type="button" class="plain-btn" id="collapse-panel" title="Thu gọn bảng điều khiển" aria-label="Thu gọn bảng điều khiển"></button>
+        </div>
+      </div>
+      <section class="section basemaps" data-page="layers">
+        <div class="section-head"><h2 class="section-title">Bản đồ nền</h2>
+          <select id="imagery-version" aria-label="Chọn ảnh vệ tinh" aria-describedby="imagery-note">
+            <option value="auto">Tự động · S2 + Esri</option>
+            <option value="sentinel">S2 · 07/12/2026</option>
+            <option value="wayback">Esri · 10/08/2023</option>
+            <option value="live">Esri · Hiện hành</option>
+          </select>
+        </div>
+        <div class="base-options">
+          <button class="base-option" data-base="osm" aria-pressed="false" title="OpenStreetMap"><span class="preview" data-glyph="check"></span>OpenStreetMap</button>
+          <button class="base-option" data-base="street" aria-pressed="false" title="Esri đường phố" aria-label="Esri đường phố"><span class="preview" data-glyph="check"></span>Đường phố</button>
+          <button class="base-option active" data-base="satellite" aria-pressed="true" title="Ảnh vệ tinh Esri"><span class="preview" data-glyph="check"></span>Ảnh vệ tinh</button>
+        </div>
+      </section>
+      <section class="section landscape-layers" data-page="layers">
+        <div class="section-head"><h2 class="section-title">Cảnh quan</h2></div>
+        <div class="map-layer">
+          <label for="show-buildings"><span class="layer-symbol buildings" data-glyph="building-2"></span>Công trình</label>
+          <span class="layer-total" id="n-home">…</span>
+          <button id="focus-buildings" data-glyph="focus" title="Xem gần công trình" aria-label="Xem gần công trình"></button>
+          <input id="show-buildings" type="checkbox" aria-label="Nhà và công trình" checked>
+        </div>
+        <div class="map-layer">
+          <label for="show-rivers"><span class="layer-symbol rivers" data-glyph="waves"></span>Mạng sông</label>
+          <button id="focus-rivers" data-glyph="focus" title="Đến sông Thu Bồn" aria-label="Đến sông Thu Bồn"></button>
+          <input type="checkbox" id="show-rivers">
+        </div>
+        <label class="flow-opt"><input type="checkbox" id="show-flow"> Minh họa hướng dòng chảy</label>
+      </section>
+      <section class="section server-layers" data-page="layers">
+        <div class="section-head"><h2 class="section-title">Dữ liệu GeoServer</h2></div>
+        <div id="data-layer-list"></div>
+      </section>
+      <section class="section layer-meta" data-page="layers">
+        <button id="network" data-glyph="network">Thống kê mạng đường</button>
+        <div id="net" role="status"></div>
+        <details class="source-info" id="junction-review">
+          <summary>Rà soát 76 vị trí giao thông</summary>
+          <label class="field">Vị trí đối chiếu<select id="junction-choice"></select></label>
+          <div class="tool-grid">
+            <button type="button" class="tool-btn" id="junction-show">Xem trên bản đồ</button>
+            <button type="button" class="tool-btn" id="junction-next">Điểm tiếp</button>
+          </div>
+          <div id="junction-summary" aria-live="polite"></div>
+          <p>Kết quả đối chiếu ngày 25/12/2026. Đóng mục này để tắt lớp rà soát. Nguồn DuongGT, NutGT và <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>.</p>
+        </details>
+        <details class="source-info">
+          <summary data-glyph="info">Nguồn và độ chính xác</summary>
+          <div id="layer-legends"></div>
+          <p id="imagery-note">Tự động dùng <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T48PZC_20261207T031332_L2A" target="_blank" rel="noopener">Sentinel‑2C ngày 07/12/2026</a> (10 m) ở Điện Bàn và ven biển phía bắc. Từ mức 14,15 đến 15,25, bản đồ chuyển dần sang Esri hiện hành để thấy rõ đất liền và sát bờ. Ngoài khơi dùng ảnh Sentinel theo phân lớp nước SCL. Hai nguồn có thể khác ngày chụp. Chọn S2 để giữ cùng cảnh khi phóng to. Ngoài khung ảnh dùng Esri. Contains modified Copernicus Sentinel data 2026.</p>
+          <p>Ngày 10/08/2023 là ngày phát hành <a href="https://www.arcgis.com/home/item.html?id=644d1ef5d7eb45fe97d4c4e12dc54cf8" target="_blank" rel="noopener">Esri Wayback</a>. Hai lựa chọn Esri dùng riêng ảnh gốc của từng phiên bản, có thể có đường ghép ngoài biển.</p>
+          <div class="building-info"><p class="flow-source" id="building-status" role="status">Đang tải chân nhà Điện Bàn…</p><button type="button" class="plain-btn" id="reload-buildings" title="Nạp lại chân nhà từ GeoServer" aria-label="Nạp lại chân nhà từ GeoServer"></button></div>
+          <p>Chiều cao ước tính theo ô khoảng 90 m của <a href="https://registry.opendata.aws/ghs-built-h/" target="_blank" rel="noopener">EC JRC · GHSL 2018</a>. Giá trị từng nhà có thể khác thực tế.</p>
+          <p>Tim sông © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Mũi tên theo chiều số hóa, có thể đổi chiều khi thủy triều lên.</p>
+        </details>
+      </section>
+      <section class="section" data-page="tools">
+        <div class="section-head">
+          <h2 class="section-title">Định vị và đo đạc</h2>
+          <button class="clear-measure" id="btn-clear-measure"><b>⌫</b>Xóa phép đo</button>
+        </div>
+        <div class="tool-grid">
+          <button class="tool-btn" id="btn-locate"><b>◎</b>Vị trí của tôi</button>
+          <button class="tool-btn" id="btn-reset"><b>⌂</b>Toàn cảnh</button>
+          <button class="tool-btn" id="btn-measure-distance" aria-label="Đo khoảng cách"><b>↔</b>Đo độ dài</button>
+          <button class="tool-btn" id="btn-measure-area"><b>⬠</b>Đo diện tích</button>
+        </div>
+        <div id="measure-hint" class="measure-hint" role="status"></div>
+      </section>
+      <section class="section" data-page="journeys">
+        <div class="tool-grid">
+          <button class="tool-btn" id="btn-route" type="button"><b>➜</b>Chọn 2 điểm</button>
+          <button class="tool-btn" id="btn-route-clear" type="button"><b>⌫</b>Xóa tuyến</button>
+        </div>
+        <div id="route-hint" class="measure-hint">Nhấn "Chọn 2 điểm", rồi nhấn điểm đi (A) và điểm đến (B) trên bản đồ.</div>
+        <div id="route-result" class="route-result" hidden></div>
+<div id="scenario" hidden><button class="atlasbtn" id="block">Giả định đóng một đoạn trên tuyến</button><div id="delta" role="status"></div></div>
+      </section>
+      <section class="section" data-page="journeys">
+        <div class="section-head"><h2 class="section-title" title="Cơ sở gần nhất theo mạng đường">Cơ sở gần nhất</h2></div>
+        <div class="facility-fields">
+          <label class="field">Loại cơ sở<select id="facility-type"><option value="benhvien">Cơ sở y tế</option><option value="truonghoc">Trường học</option></select></label>
+          <label class="field" title="Quãng đường đi từ cơ sở theo mạng đường">Phạm vi từ cơ sở<select id="service-radius"><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select></label>
+        </div>
+        <button id="facility-pick" class="btn-primary-custom" type="button">Chọn điểm xuất phát</button>
+        <p id="facility-result" class="hint" role="status"></p><div id="ranking"></div>
+      </section>
+      <section class="section" data-page="pdf">
+        <div class="paper-label" data-glyph="file-down"><div><strong>Tài liệu PDF</strong><span>Khổ A4 ngang · 297 × 210 mm</span></div></div>
+        <label class="field">Tiêu đề bản đồ<input id="pdf-title" maxlength="80" placeholder="Bản đồ tổng hợp"></label>
+        <label class="field">Độ phân giải (DPI)<select id="pdf-dpi"><option>96</option><option selected>150</option><option>300</option></select></label>
+        <div class="section-head"><h2 class="section-title">Nội dung đính kèm</h2></div>
+        <div class="export-opts">
+          <label><input type="checkbox" id="pdf-measure"> Nét đo trên bản đồ</label>
+          <label><input type="checkbox" id="pdf-location"> Vị trí của tôi</label>
+          <label><input type="checkbox" id="pdf-route" checked> Tuyến và vùng phục vụ nếu có</label>
+        </div>
+        <button id="btn-export" type="button" class="export-btn" data-glyph="file-down">Xuất bản đồ PDF · A4 ngang</button>
+        <p id="pdf-status" role="status"></p>
+        <div class="hint">Bản PDF gồm bản đồ, chú giải, hướng Bắc, tỷ lệ và thông tin nguồn dữ liệu.</div>
+      </section>
+      </div>
+    </aside>
+    <section class="map-area">
+      <div class="mapstage">
+        <div id="map"></div>
+        <canvas id="star-field" aria-hidden="true"></canvas>
+        <div id="scene3d" hidden aria-label="Bản đồ địa hình 3D" aria-describedby="scene-note"></div>
+        <div class="top-controls"><button id="panel-toggle" title="Mở bảng điều khiển" aria-label="Mở bảng điều khiển" type="button" aria-controls="tools-panel" aria-expanded="false"><span>Công cụ</span></button>
+          <div class="place-finder">
+            <form id="search-form" class="search-wrap" role="search">
+              <input id="place-search" type="search" placeholder="Tìm trường học, cơ sở y tế…" aria-label="Từ khóa tìm kiếm" autocomplete="off">
+              <label class="search-source">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 7h4m5 0h9M3 17h9m5 0h4"/>
+                  <circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
+                </svg>
+                <select id="search-scope" aria-label="Nguồn tìm kiếm" title="Chọn nguồn tìm kiếm">
+                  <option value="facilities" selected>Trường học và cơ sở y tế</option>
+                  <option value="places">Địa danh Việt Nam</option>
+                </select>
+              </label>
+              <button class="btn-primary-custom" type="submit">Tìm</button>
+            </form>
+            <div id="search-results" class="result-list" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="view-switch" aria-label="Chế độ bản đồ"><button id="mode-2d" title="Bản đồ phẳng" aria-pressed="true">2D</button><button id="mode-3d" title="Địa cầu và công trình 3D" aria-pressed="false">3D</button></div>
+        <div id="scene-tools" class="scene-tools" hidden aria-label="Công cụ 3D"><button id="scene-align" type="button" aria-pressed="false" title="Hình chiếu đứng, tắt địa hình để đối chiếu chân nhà">Đối chiếu</button><button id="scene-terrain" type="button" aria-pressed="false" title="Bật hoặc tắt địa hình DEM">Địa hình</button></div>
+        <div id="orbit-dock" role="group" aria-label="Điều khiển địa cầu">
+          <button id="orbit-earth" type="button" title="Xem toàn bộ Trái Đất">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>
+            Toàn cầu
+          </button>
+          <button id="orbit-vietnam" type="button" title="Bay đến Việt Nam">Việt Nam</button>
+          <button id="orbit-local" type="button" title="Bay từ vũ trụ đến Điện Bàn trong 12 giây">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4L20 12 6 20Z"/><rect class="stop" x="5" y="5" width="14" height="14" rx="2"/></svg>
+            <span>Điện Bàn</span>
+          </button>
+          <span class="orbit-divider"></span>
+          <button id="orbit-spin" type="button" aria-pressed="false" aria-label="Tự xoay địa cầu" title="Tự xoay địa cầu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 13-5l3 3m0-5v5h-5M20 13a8 8 0 0 1-13 5l-3-3m5 0H4v5"/></svg>
+          </button>
+          <button id="orbit-night" type="button" aria-pressed="false" aria-label="Chế độ đêm" title="Chuyển sang ban đêm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="M17 3v6m-3-3h6"/></svg>
+          </button>
+        </div>
+        <div class="map-messages"><div id="map-status" role="alert" hidden></div><p id="map-feedback" role="status"></p></div>
+        <a id="river-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>Sông © OpenStreetMap contributors</a>
+        <div class="zoom-stack"><button id="fullscreen" type="button" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button><button id="quick-home" type="button" aria-label="Toàn cảnh khu vực" title="Toàn cảnh khu vực">⌂</button><button id="zoom-in" aria-label="Phóng to">+</button><button id="zoom-out" aria-label="Thu nhỏ">−</button></div>
+        <div id="scene-credit" hidden></div><div id="scene-note" hidden>Kéo chuột phải hoặc dùng hai ngón tay để xoay/nghiêng. Đối chiếu: chân nhà nhìn từ trên.</div>
+      </div>
+      <div class="statusbar"><div class="status-left"><span id="mouse-position">Kinh độ, Vĩ độ: —</span><span id="scene-coordinates" hidden></span><span id="zoom-level">Tỷ lệ thu phóng: —</span><span id="map-scale">Đơn vị: mét</span></div><span>ĐỒ ÁN PBL4 <b class="gold-separator">|</b> LÊ KHẮC TRUNG <b class="gold-separator">|</b> DUT</span></div>
+    </section>
+  </main>
+</div>
+<div id="ol-popup" class="ol-popup"><a href="#" id="ol-popup-closer" aria-label="Đóng popup">×</a><div id="ol-popup-title"></div><div id="ol-popup-content"></div></div>
+<script src="./assets/js/ol.js" defer></script>
+<script src="./assets/js/routing.js" defer></script>
+<script src="./assets/data/road-audit.js" defer></script>
+<script src="./assets/js/road-review.js" defer></script>
+<script src="./assets/js/config.js" defer></script>
+<script src="./assets/js/data.js" defer></script>
+<script src="./assets/js/search.js" defer></script>
+<script src="./assets/js/facilities.js" defer></script>
+<script src="./assets/js/pdf.js" defer></script>
+<script src="./assets/data/rivers.js" defer></script>
+<script src="./assets/data/heights.js" defer></script>
+<script src="./assets/js/building-scope.js" defer></script>
+<script src="./assets/js/landscape.js" defer></script>
+<script src="./assets/js/cosmos.js" defer></script>
+<script src="./assets/js/clouds.js" defer></script>
+<script src="./assets/js/city-light.js" defer></script>
+<script src="./assets/js/orbit.js" defer></script>
+<script src="./assets/js/scene.js" defer></script>
+<script src="./assets/vendor/icons.js" defer></script>
+<script src="./assets/js/workspace.js" defer></script>
+<script src="./assets/vendor/chart.umd.min.js" defer></script>
+<script src="./assets/vendor/turf.min.js" defer></script>
+<script src="./assets/js/spatial.js" defer></script>
+<script src="./assets/js/dashboard.js" defer></script>
+<script src="./assets/js/analysis-report.js" defer></script>
+<script src="./assets/js/journeys.js" defer></script>
+<script src="./assets/data/sentinel-20261207.js" defer></script>
+<script src="./assets/js/imagery.js" defer></script>
+<script src="./assets/js/main.js" defer></script>
+</body>
+</html>

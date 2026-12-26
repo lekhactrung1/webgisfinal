@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),R=require('../assets/js/routing.js');
+const g=R.buildGraph([[[0,0],[100,0],[200,0],[300,0]],[[100,0],[100,60],[200,60],[200,0]]],[],{snapMeters:0});
+const a=R.snapPoint(g,20,0,5),b=R.snapPoint(g,280,0,5);
+assert.equal(R.shortestPath(g,a,b).meters,260);
+const detour=R.shortestPath(g,a,b,R.distancesFrom(g,a,Infinity,[1,2]));
+assert.ok(Math.abs(detour.meters-380)<.01);
+assert.equal(R.shortestPath(g,b,a).meters,260);
+const h=R.buildGraph([[[0,0],[100,0],[200,0],[300,0]]],[],{});
+assert.equal(R.shortestPath(h,a,b,R.distancesFrom(h,a,Infinity,[1,2])),null);
+console.log('Atlas: detour, restore, disconnected OK');

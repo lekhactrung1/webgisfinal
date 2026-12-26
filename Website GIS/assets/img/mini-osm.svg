@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 44" width="96" height="44" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="homes" width="8" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
+      <path fill="#d3c5b3" d="M0 0h3v2H0zM4 0h2v3H4zM1 3h2v2H1zM5 4h3v1H5z"/>
+    </pattern>
+    <path id="river" d="M39-3C53 9 33 13 44 26C51 34 62 32 70 47H81C72 28 54 29 50 21C46 15 62 6 49-3Z"/>
+    <path id="main" d="M-2 36L14 31Q17 30 20 27L24 23Q26 21.5 29 21L51 17Q55 16 59 13L65 9Q68 7 72 8L99 12"/>
+    <path id="cross" d="M16-3L33 31Q35 35 38 38L46 47M72-2V9Q72 15 75 20L83 33L89 47"/>
+    <path id="streets" d="M-2 12L21 5L38-2M-2 20L24 12L40 6M-2 28L26 18L38 14M3-2L13 14L19 28L25 47M-2 17L7 34L12 47M8-2L14 8M25-3L34 18L37 27L45 37L55 45M34-2L39 9L37 14L39 19M5 45L18 39L31 32L37 27L43 26M17 46L35 36L42 31L47 30M26 20L29 26L36 23L40 23M22 25L30 42M61-2L58 14L58 21L64 26L73 32L78 46M52 19L65 17L73 15L82 16L98 18M66-3L66 8L69 16L72 21L81 36M81-3L79 10L80 16L92 32L98 41M90-3L87 10L88 17L99 29M62 25L73 20L85 19L98 15M70 30L79 26L93 20M75 36L85 32L99 25M77 43L87 39L99 35M70 3L98 6"/>
+  </defs>
+  <path fill="#f3ebd9" d="M0 0h96v44H0z"/>
+  <path fill="url(#homes)" opacity=".78" d="M0 9L33 0L38 18L44 30L28 44H0ZM61 0H96V23L73 30L61 17Z"/>
+  <path fill="#add7a1" d="M0 0H17L20 6L0 12ZM29 0H40L44 5L33 9ZM39 27Q48 24 62 36L68 44H53L43 37ZM53 4L60 0L58 14L52 16ZM75 20L85 19L89 23L79 27ZM87 39L96 35V44H89Z"/>
+  <path fill="#87c899" d="M0 0H9L13 8L0 11ZM50 32L61 36L67 44H59Z"/>
+  <path fill="none" stroke="#93cce8" stroke-width="2" d="M57 30Q48 37 48 46"/>
+  <use href="#river" fill="#83c8ea" stroke="#60b8e6" stroke-width=".7"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#streets" stroke="#d1c6b4" stroke-width="1.95"/>
+    <use href="#streets" stroke="#fff" stroke-width="1.35"/>
+    <use href="#cross" stroke="#d4ae77" stroke-width="3"/>
+    <use href="#cross" stroke="#fff5c9" stroke-width="2.1"/>
+    <use href="#main" stroke="#dc9b52" stroke-width="4"/>
+    <use href="#main" stroke="#ffdb72" stroke-width="2.8"/>
+    <path d="M39 19.2L53 16.5" stroke="#925f48" stroke-width="4.3"/>
+    <path d="M38.8 19.2L53.2 16.5" stroke="#ffdb72" stroke-width="2.8"/>
+  </g>
+</svg>

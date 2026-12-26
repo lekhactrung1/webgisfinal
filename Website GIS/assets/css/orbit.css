@@ -1,0 +1,90 @@
+/* Lớp sao ở sau WebGL. Bản đồ và các phép đo vẫn nhận toàn bộ thao tác. */
+.mapstage { container-type: inline-size }
+#star-field, #orbit-dock { display:none }
+.mapstage.in-3d { background:#020817 }
+.mapstage.in-3d #scene3d { background:transparent }
+.in-3d.globe-halo #scene3d .maplibregl-canvas {
+  filter:drop-shadow(0 0 4px #70caffb0) drop-shadow(0 0 18px #196fe68a)
+}
+.in-3d #star-field {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; opacity:0;
+}
+.in-3d #orbit-dock {
+  position:absolute; z-index:3; left:50%; transform:translateX(-50%); bottom:32px;
+  display:flex; align-items:center; gap:2px; padding:5px;
+  background:rgba(9,24,46,.94); color:#e5efff;
+  box-shadow:0 4px 18px #020b1e4d; border:1px solid #aacaff4d;
+  border-radius:14px; white-space:nowrap;
+}
+#orbit-dock button {
+  display:flex; gap:6px; align-items:center; justify-content:center;
+  color:inherit; background:transparent; height:38px; min-width:38px; padding:0 10px;
+  border:0; border-radius:9px; font-size:13px; line-height:1; font-weight:600;
+}
+#orbit-dock button:hover { background:#314360 }
+#orbit-dock [aria-current=true], #orbit-dock [aria-pressed=true] { background:#264875; color:#bce7ff }
+#orbit-dock svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+#orbit-dock .orbit-divider { height:19px; width:1px; background:#b4cffc40; margin:0 3px }
+#orbit-dock #orbit-local { background:#2563eb; color:white; min-width:100px }
+#orbit-dock #orbit-local:hover { background:#3575f4 }
+#orbit-local svg { fill:currentColor; stroke:none; width:15px }
+#orbit-local .stop, #orbit-local.playing .play { display:none }
+#orbit-local.playing .stop { display:block }
+#orbit-dock #orbit-local.playing { background:#b73351 }
+.mapstage.in-3d #scene-note { clip-path:inset(50%); width:1px; height:1px; padding:0; overflow:hidden }
+.mapstage.in-3d #scene-credit {
+  color:#f5f8ff; background:#07162ac4; border-radius:5px 0 0; padding:3px 6px;
+  font-size:10px; max-width:100%; line-height:1.3
+}
+.mapstage.in-3d .map-messages { bottom:96px }
+.in-3d .zoom-stack { bottom:96px }
+.in-3d .maplibregl-ctrl-group { overflow:hidden }
+.mapstage.in-3d.orbital #scene-tools, .orbital.in-3d #scene3d .maplibregl-ctrl-top-right { display:none }
+.orbital.in-3d :is(.view-switch,.zoom-stack,.place-finder,#panel-toggle) {
+  background:#0c1c33ed; color:#e2ecff; box-shadow:0 2px 12px #0002; border-color:#accfff42
+}
+.orbital.in-3d :is(.view-switch,.zoom-stack) button { color:white; border-color:#accfff42 }
+.orbital.in-3d .zoom-stack button { background:transparent }
+.orbital.in-3d .zoom-stack button:hover { background:#264875 }
+.orbital.in-3d .search-wrap input { background:transparent; color:#fff; color-scheme:dark }
+.orbital.in-3d .search-wrap input::placeholder { color:#c8d9f3 }
+.orbital.in-3d .search-source:not(:hover,:focus-within,:has(option[value="places"]:checked)) { color:#c8d9f3 }
+.orbital.in-3d .result-item { border-radius:4px }
+@container (max-width:580px) {
+  .in-3d #orbit-dock { bottom:40px; gap:1px; padding:4px }
+  #orbit-dock button { padding:0 7px; height:40px; font-size:12px }
+  #orbit-dock #orbit-local { min-width:89px }
+  #orbit-dock #orbit-earth svg { display:none }
+  .mapstage.in-3d #scene-credit { font-size:9px }
+}
+@container (max-width:435px) {
+  #orbit-dock button { padding:0 5px; min-width:33px }
+  #orbit-dock .orbit-divider { margin:0 1px }
+  #orbit-dock #orbit-local { min-width:83px; gap:3px }
+}
+@container (max-width:345px) {
+  #orbit-dock .orbit-divider { display:none }
+  #orbit-dock button { padding:0 3px; font-size:11px }
+  #orbit-dock #orbit-local { min-width:74px }
+}
+@media (max-height:570px) {
+  .mapstage.in-3d .zoom-stack { bottom:38px }
+  .mapstage.in-3d .zoom-stack button { height:34px; width:34px }
+  .mapstage.in-3d #scene3d .maplibregl-ctrl-top-right { display:none }
+}
+@media (max-height:410px) {
+  .mapstage.in-3d .scene-tools { right:60px; padding:2px }
+  .mapstage.in-3d .scene-tools button { min-height:32px; padding:4px 8px }
+  .mapstage.in-3d #orbit-dock { bottom:29px; padding:3px }
+  #orbit-dock button { height:32px }
+  .mapstage.in-3d .zoom-stack { bottom:28px }
+  .mapstage.in-3d .map-messages { bottom:72px }
+  .mapstage.in-3d #scene-credit { font-size:9px; padding:1px 4px }
+}
+@media (max-height:570px) {
+  @container (max-width:435px) {
+    .mapstage.in-3d .zoom-stack { bottom:91px }
+    .mapstage.in-3d .scene-tools { right:56px }
+  }
+}

@@ -1,0 +1,22 @@
+[data-page=journeys] .field{font-weight:560;font-size:12px}
+[data-page=journeys] .field :is(select,input){font-size:13px;color:var(--ink);background:var(--surface)}
+.stop-wrap{position:relative;margin:7px 0}
+.stop,.journey-row{display:flex;align-items:center;gap:5px}
+.stop{padding:4px 5px 4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.stop b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#754fc0;color:white;font-size:12px}
+.stop-wrap:first-child b{background:#0a866c}.stop-wrap:last-child b{background:#bd3152}
+.stop input{background:transparent;color:var(--ink);min-width:0;flex:1;border:0;font-size:13px;padding:7px 2px}
+.stop button,.journey-row button,.journey-choice,.suggest button{color:var(--blue);background:var(--pale);border-radius:7px;border:1px solid transparent;padding:6px;min-width:32px;font-weight:560;font-size:12px}
+.journey-row button{flex:1;min-height:36px}
+.stop button:hover,.journey-row button:hover,.journey-choice:hover,.suggest button:hover{border-color:var(--blue)}
+.suggest:not(:empty){max-height:162px;overflow:auto;padding:4px;background:var(--surface);border-radius:8px;border:1px solid var(--line);font-size:12px}
+.suggest button{background:transparent;color:var(--ink);display:block;text-align:left;width:100%;min-height:35px}
+#plan{width:100%;margin-bottom:7px}
+.app #route-result{border:1px solid var(--line);padding:9px;background:var(--surface);color:var(--ink)}
+.journey-choice{display:block;width:100%;margin-bottom:5px;min-height:36px;color:var(--muted);background:var(--soft)}
+.journey-choice[aria-pressed=true]{background:#145ed4;color:#fff}
+#route-result summary{font-size:13px;font-weight:600;color:var(--blue);cursor:pointer}
+#route-result ol{padding-left:22px;font-size:12px}
+#route-result li{padding:6px 0;border-bottom:1px solid var(--line)}
+#ranking div{font-size:12px;line-height:1.45}
+.app #facility-result{font-size:13px}

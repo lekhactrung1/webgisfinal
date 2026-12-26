@@ -1,0 +1,13 @@
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;background:#102f46;color:#cae3ea;border-radius:13px;padding:14px 6px;text-align:center;font-size:12px}
+.metrics b{display:block;color:#fff;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+.metrics div+div{border-left:1px solid #ffffff30}
+.caption,.app .flow-source,#delta,#ranking{font-size:13px;line-height:1.5;color:#415c71;margin:9px 0}
+.atlasbtn{background:#086b69;color:white;font-weight:600;width:100%;padding:10px;border:0;border-radius:9px;cursor:pointer;margin:4px 0 9px}
+.atlasbtn:hover{background:#104b59}.atlasbtn:disabled{opacity:.6}
+#ranking div{padding:9px;background:#eff7fa;border-left:3px solid #16817c;margin:4px 0}
+#ol-popup{z-index:50;max-width:min(310px,75vw)}.mapstage .ol-overlaycontainer-stopevent{z-index:60!important}
+.app .layer-card{padding:9px 12px}.app .scene-card{margin-top:8px}
+.app .tabs{background:#edf2f7;top:0;z-index:6}
+.app .layer-row,.app .tool-btn,.app .measure-hint{font-size:14px}
+.app .statusbar{font-size:12px}.app .flow-source:empty,#ranking:empty{display:none}
+#map-feedback{max-width:min(460px,65%);pointer-events:none}
